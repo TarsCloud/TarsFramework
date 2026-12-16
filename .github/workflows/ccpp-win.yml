@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v3
       - name: git
         run: git submodule update --init --recursive
+      - name: Install locked host compiler
+        run: ./tarscpp/scripts/install-tarsc.ps1
       - name: configure
         run: cd build; cmake --version; cmake .. -A X64
       - name: make

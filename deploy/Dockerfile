@@ -23,7 +23,7 @@ COPY web ${TARS_INSTALL}/web
 
 COPY . /data
 
-RUN cd /data && rm -rf build-tmp && mkdir -p build-tmp && cd build-tmp && cmake .. && make -j4 && make install && strip ${TARS_INSTALL}/framework/servers/tars*/bin/tars* && cd / && rm -rf /data
+RUN cd /data && sh tarscpp/scripts/install-tarsc.sh && rm -rf build-tmp && mkdir -p build-tmp && cd build-tmp && cmake .. && make -j4 && make install && strip ${TARS_INSTALL}/framework/servers/tars*/bin/tars* && cd / && rm -rf /data
 
 RUN ${TARS_INSTALL}/tar-server.sh
 

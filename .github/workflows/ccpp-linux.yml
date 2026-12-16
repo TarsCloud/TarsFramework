@@ -15,6 +15,8 @@ jobs:
         run: sudo apt-get install -y bison flex zlib1g-dev cmake
       - name: git
         run: git submodule update --init --recursive
+      - name: Install locked host compiler
+        run: sh tarscpp/scripts/install-tarsc.sh
       - name: configure
         run: cd build;cmake ..
       - name: make

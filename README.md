@@ -17,3 +17,7 @@ PropertyServer        |Attribute statistics service
 NotifyServer          |Abnormal reporting service
 deploy                |Template configuration and tool scripts for core infrastructure services
 tarscpp               |The source implementation of the Tars RPC framework C++ language
+
+### Install the IDL compiler
+
+Before generating code, run `sh tarscpp/scripts/install-tarsc.sh` or `.\tarscpp\scripts\install-tarsc.ps1` in Windows PowerShell. The installer verifies the host tool against `tarsc.lock` and shares it through `~/.tars/versions` or `TARSC_CACHE_DIR`. For offline use, pass `--assets DIRECTORY` (PowerShell `-Assets DIRECTORY`) with the matching ZIP.
