@@ -6,7 +6,7 @@ WORKDIR /root/
 ENV DEBIAN_FRONTEND=noninteractive
 # Install
 RUN apt update 
-RUN apt install -y mysql-client build-essential unzip make flex bison net-tools wget cmake psmisc telnet iputils-ping vim \
+RUN apt install -y mysql-client build-essential unzip make net-tools wget cmake psmisc telnet iputils-ping vim \
     && apt install -y libprotobuf-dev libprotobuf-c-dev \
     && apt install -y zlib1g-dev curl libssl-dev \
     && apt install -y npm \

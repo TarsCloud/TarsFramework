@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: install
-        run: brew install bison flex cmake;  cmake --version
+        run: brew install cmake;  cmake --version
       - name: git
         run: git submodule update --init --recursive
       - name: Install locked host compiler
