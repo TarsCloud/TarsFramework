@@ -4,18 +4,22 @@ on:
   push:
     branches:
       - master
+      - codex/tarsc-v1
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v3
-      - name: install
-        run: sudo apt-get install -y bison flex zlib1g-dev cmake
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libtirpc-dev zlib1g-dev
       - name: git
         run: git submodule update --init --recursive
-      - name: configure
-        run: cd build;cmake ..
-      - name: make
-        run: cd build; make
+      - name: Install locked host compiler
+        run: sh tarscpp/scripts/install-tarsc.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install cmake==3.31.6
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel 3

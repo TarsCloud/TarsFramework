@@ -1,3 +1,8 @@
+# v3.0.19 (2026-12-18)
+
+- Pin TarsCpp v3.0.25 and install its locked tarsc v1.1.2 in CI and Docker builds.
+- 更新至 TarsCpp v3.0.25，在 CI 和 Docker 构建中安装其锁定的 tarsc v1.1.2。
+
 #v3.0.18 20260718
 
 ### en

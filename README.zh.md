@@ -20,3 +20,7 @@ PropertyServer        |属性统计服务
 NotifyServer          |异常上报统计服务
 deploy                |核心基础服务的模版配置和工具脚本
 tarscpp               |Tars RPC框架C++语言的源代实现
+
+### 安装 IDL 编译器
+
+首次生成代码前执行 `sh tarscpp/scripts/install-tarsc.sh`，Windows PowerShell 执行 `.\tarscpp\scripts\install-tarsc.ps1`。脚本按 `tarsc.lock` 校验并安装当前主机的编译器。各项目共享 `~/.tars/versions` 或 `TARSC_CACHE_DIR`。离线时追加 `--assets 目录`（PowerShell 用 `-Assets 目录`），提供同批 ZIP。

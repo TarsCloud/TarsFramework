@@ -4,10 +4,11 @@ on:
   push:
     branches:
       - master
+      - codex/tarsc-v1
 
 jobs:
   build:
-    runs-on: windows-2019
+    runs-on: windows-2022
 
     steps:
       - uses: shogo82148/actions-setup-perl@v1
@@ -15,10 +16,14 @@ jobs:
           perl-version: "5.32"
           distribution: strawberry
       - run: perl -V
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: git
         run: git submodule update --init --recursive
-      - name: configure
-        run: cd build; cmake --version; cmake .. -A X64
-      - name: make
-        run: cd build; cmake --build . --config release
+      - name: Install locked host compiler
+        run: ./tarscpp/scripts/install-tarsc.ps1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install cmake==3.31.6
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel 3

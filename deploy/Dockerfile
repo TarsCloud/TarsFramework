@@ -6,7 +6,7 @@ WORKDIR /root/
 ENV DEBIAN_FRONTEND=noninteractive
 # Install
 RUN apt update 
-RUN apt install -y mysql-client build-essential unzip make flex bison net-tools wget cmake psmisc telnet iputils-ping vim \
+RUN apt install -y mysql-client build-essential unzip make net-tools wget cmake psmisc telnet iputils-ping vim \
     && apt install -y libprotobuf-dev libprotobuf-c-dev \
     && apt install -y zlib1g-dev curl libssl-dev \
     && apt install -y npm \
@@ -23,7 +23,7 @@ COPY web ${TARS_INSTALL}/web
 
 COPY . /data
 
-RUN cd /data && rm -rf build-tmp && mkdir -p build-tmp && cd build-tmp && cmake .. && make -j4 && make install && strip ${TARS_INSTALL}/framework/servers/tars*/bin/tars* && cd / && rm -rf /data
+RUN cd /data && sh tarscpp/scripts/install-tarsc.sh && rm -rf build-tmp && mkdir -p build-tmp && cd build-tmp && cmake .. && make -j4 && make install && strip ${TARS_INSTALL}/framework/servers/tars*/bin/tars* && cd / && rm -rf /data
 
 RUN ${TARS_INSTALL}/tar-server.sh
 
