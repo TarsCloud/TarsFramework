@@ -19,8 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: git
         run: git submodule update --init --recursive
-      - name: Install locked host compiler
-        run: ./tarscpp/scripts/install-tarsc.ps1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
